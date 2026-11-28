@@ -19,6 +19,7 @@ class UserSeeder extends Seeder
 
         $bjm = Branch::where('code', 'BJM')->first();
         $smd = Branch::where('code', 'SMD')->first();
+        $bdj = Branch::where('code', 'BDJ')->first(); // <-- Tambahkan baris ini
 
         // Owner: akses semua cabang
         $owner = User::updateOrCreate(
@@ -49,6 +50,21 @@ class UserSeeder extends Seeder
         );
         $adminA->branches()->syncWithoutDetaching([
             $bjm->id => ['is_default' => true],
+        ]);
+
+        // Admin Cabang BDJ (Cabang Ketiga)
+        $adminC = User::updateOrCreate(
+            ['email' => 'admin.bdj@laundry.test'],
+            [
+                'name' => 'Admin Banjarmasin',
+                'password' => Hash::make('password'),
+                'role_id' => $adminRole->id,
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+        $adminC->branches()->syncWithoutDetaching([
+            $bdj->id => ['is_default' => true],
         ]);
 
         // Kasir Cabang BJM

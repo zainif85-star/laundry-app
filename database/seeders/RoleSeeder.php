@@ -14,6 +14,7 @@ class RoleSeeder extends Seeder
             ['name' => 'admin_cabang', 'description' => 'Admin operasional cabang'],
             ['name' => 'kasir', 'description' => 'Kasir dan penerimaan order'],
             ['name' => 'operator', 'description' => 'Operator produksi'],
+            ['name' => 'keuangan', 'description' => 'Staf keuangan dan rekonsiliasi kas'],
         ];
 
         foreach ($roles as $role) {
