@@ -19,3 +19,8 @@
 ## TODO pertemuan berikutnya
 - Modul pembayaran: DP, pelunasan, status partial/paid
 - Sesi kas (buka/tutup)
+
+## Hasil Uji Manual & Skenario Penugasan
+- Order kombinasi Kiloan + Satuan serta Sepatu + Karpet berhasil diproses sesuai tahapan masing-masing kategori (Sepatu melewati tahap Finishing, sedangkan Kiloan tanpa Cek Item).
+- Order yang seluruh itemnya telah mencapai status Ready berhasil diserahkan (Handover) dan otomatis berpindah menjadi Completed serta keluar dari Papan Produksi.
+- Uji skenario order dengan 3 item (2 item berstatus Ready dan 1 item berstatus Washing) menghasilkan status order tetap `in_process` hingga seluruh item selesai melewati tahap QC.
