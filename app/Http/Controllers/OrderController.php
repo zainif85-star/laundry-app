@@ -43,6 +43,8 @@ class OrderController extends Controller
         });
 
         $query->when($request->input('status'), fn($q, $s) => $q->where('status', $s));
+        $query->when($request->input('status'), fn($q, $s) => $q->where('status', $s));
+        $query->when($request->input('customer_id'), fn($q, $cid) => $q->where('customer_id', $cid));
 
         if ($request->filled('from')) {
             $query->whereDate('received_at', '>=', $request->input('from'));
@@ -58,6 +60,7 @@ class OrderController extends Controller
         return view('orders.index', [
             'orders' => $orders,
             'statusLabels' => Order::statusLabels(),
+            'customers' => Customer::orderBy('name')->get(),
         ]);
     }
 

@@ -16,6 +16,14 @@
         <input type="text" name="q" value="{{ request('q') }}"
                placeholder="Cari no. nota / pelanggan"
                class="border-gray-300 rounded px-2 py-1 w-64">
+        <select name="customer_id" class="border-gray-300 rounded px-2 py-1">
+            <option value="">Semua pelanggan</option>
+            @foreach($customers as $cust)
+                <option value="{{ $cust->id }}" @selected(request('customer_id') == $cust->id)>
+                    {{ $cust->name }}
+                </option>
+            @endforeach
+        </select>
         <select name="status" class="border-gray-300 rounded px-2 py-1">
             <option value="">Semua status</option>
             @foreach($statusLabels as $key => $label)
@@ -29,7 +37,7 @@
         <input type="date" name="to" value="{{ request('to') }}"
                class="border-gray-300 rounded px-2 py-1">
         <button class="bg-slate-700 text-white px-3 py-1 rounded">Filter</button>
-        @if(request()->hasAny(['q','status','from','to']))
+        @if(request()->hasAny(['q','customer_id','status','from','to']))
             <a href="{{ route('orders.index') }}" class="text-xs text-gray-600 underline self-center">
                 Reset
             </a>
