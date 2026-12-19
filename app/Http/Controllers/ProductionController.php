@@ -156,7 +156,11 @@ class ProductionController extends Controller
             return back()->with('error', 'Order belum siap diambil.');
         }
 
-        // Verifikasi pembayaran ditambahkan di Pertemuan 5.
+        // Gate pembayaran (Pertemuan 5)
+        if (!$order->isFullyPaid()) {
+            return back()->with('error', 'Order belum lunas. Catat pelunasan terlebih dahulu.');
+        }
+
         $order->update([
             'status' => Order::STATUS_COMPLETED,
             'completed_at' => now(),

@@ -11,6 +11,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceCategoryController;
 use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CashSessionController;
+use App\Http\Controllers\PaymentController;
 
 Route::get('/', function () {
     return auth()->check()
@@ -50,6 +52,16 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
 
     // Pelanggan (kasir juga boleh)
     Route::resource('customers', CustomerController::class)->except(['show']);
+
+    // Pembayaran
+    Route::get('/orders/{order}/payments/create', [PaymentController::class, 'create'])->name('payments.create');
+    Route::post('/orders/{order}/payments', [PaymentController::class, 'store'])->name('payments.store');
+
+    // Sesi kas
+    Route::get('/cash-sessions', [CashSessionController::class, 'index'])->name('cash-sessions.index');
+    Route::post('/cash-sessions', [CashSessionController::class, 'store'])->name('cash-sessions.store');
+    Route::get('/cash-sessions/{session}/close', [CashSessionController::class, 'closeForm'])->name('cash-sessions.close-form');
+    Route::post('/cash-sessions/{session}/close', [CashSessionController::class, 'close'])->name('cash-sessions.close');
 });
 
 require __DIR__.'/auth.php';

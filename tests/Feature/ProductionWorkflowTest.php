@@ -138,6 +138,14 @@ class ProductionWorkflowTest extends TestCase
         $order->refresh();
         $this->assertSame(Order::STATUS_READY, $order->status);
 
+        // Pelunasan dulu karena handover Pertemuan 5 wajib lunas
+        $qris = \App\Models\PaymentMethod::where('code', 'QRIS')->firstOrFail();
+        $this->post("/orders/{$order->id}/payments", [
+            'payment_method_id' => $qris->id,
+            'amount' => $order->total_amount,
+            'idempotency_key' => (string) \Illuminate\Support\Str::uuid(),
+        ]);
+
         $this->post("/production/orders/{$order->id}/handover")
             ->assertRedirect(route('orders.show', $order));
 
